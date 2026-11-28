@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD Govt Job Typing Practice</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#17212b;--muted:#647282;--line:#dce2e8;--blue:#185abc;--blue-soft:#eaf1ff;--green:#147d4b;--red:#b42318;--amber:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,"Noto Sans Bengali",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px}
+header .wrap,main{max-width:1050px;margin:auto}
+h1{font-size:22px;margin:0 0 3px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px}
+main{padding:22px 16px 48px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cbd3dc;border-radius:7px;padding:10px 11px;font:inherit;background:white;color:var(--ink)}
+textarea{resize:vertical}
+button{border:0;border-radius:7px;padding:10px 15px;background:var(--blue);color:white;font-weight:600;cursor:pointer}
+button.secondary{background:#edf1f5;color:#263445;border:1px solid var(--line)}
+button.danger{background:#fff0ef;color:var(--red);border:1px solid #f2c7c3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{background:#e9edf2;color:#344253}.tab.active{background:var(--blue);color:#fff}
+.note{background:#f7f9fb;border-left:3px solid #8aa6d8;padding:10px 12px;color:#465568;font-size:13px;margin:12px 0}
+.hidden{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}.kpi strong{font-size:21px}
+.timer{font-size:27px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--red)}
+.exam-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.source-box{border:1px solid var(--line);background:#fbfcfe;border-radius:8px;padding:14px;margin:12px 0;white-space:pre-wrap;font:17px/1.8 Arial,"Noto Sans Bengali",sans-serif}
+#exam{height:calc(100vh - 112px);min-height:500px;max-height:900px;display:flex;flex-direction:column;overflow:hidden}
+#exam .exam-head,#exam .progress,#exam #examInstructions,#exam .actions{flex:0 0 auto}
+#exam .source-box{flex:0 1 auto;min-height:90px;max-height:30vh;overflow-y:auto;overscroll-behavior:contain}
+#exam #typingArea{flex:1 1 auto;min-height:130px;height:100%;resize:none}
+#exam .sub[style*="margin-top"]{flex:0 0 auto}
+@media(max-width:700px){#exam{height:auto;min-height:0;max-height:none;overflow:visible}#exam .source-box{max-height:35vh}#exam #typingArea{min-height:220px}}
+.source-box h3{font-size:14px;color:var(--muted);margin-bottom:8px}
+.mode-row{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.mode-row label{font-weight:500;display:flex;align-items:center;gap:7px;margin:0}
+.mode-row input{width:auto}
+#typingArea{min-height:260px;font:17px/1.7 "Noto Sans Bengali",Arial,sans-serif}
+.progress{height:8px;background:#e9edf2;border-radius:9px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:var(--blue);width:0%}
+.result-pass{color:var(--green);font-weight:700}.result-fail{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:10px}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left;font-size:14px}th{color:var(--muted);font-weight:600}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}
+@media(max-width:700px){.grid,.kpis{grid-template-columns:1fr 1fr}.panel{padding:14px}.exam-head{align-items:flex-start}}
+@media(max-width:430px){.grid,.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>BD Government Job Typing Practice</h1>
+  <div class="sub">Practice the two-language computer typing examination format</div>
+</div></header>
+<main>
+<section id="setup" class="panel">
+  <h2>Examination setup</h2>
+  <div class="grid">
+    <div><label for="nameEn">Candidate name (English)</label><input id="nameEn" placeholder="Enter name in English"></div>
+    <div><label for="nameBn">প্রার্থীর নাম (বাংলা)</label><input id="nameBn" placeholder="বাংলায় নাম লিখুন"></div>
+    <div><label for="postPreset">Post / speed preset</label><select id="postPreset">
+      <option value="grade16">16th grade post — English 20 / Bangla 20 WPM</option>
+      <option value="higher">Higher-grade post — English 30 / Bangla 25 WPM</option>
+      <option value="custom">Custom speed requirements</option>
+    </select></div>
+    <div><label for="postEn">Applied post (optional)</label><input id="postEn" placeholder="e.g. Office Assistant-cum-Computer Typist"></div>
+    <div><label for="duration">Duration per language (minutes)</label><input id="duration" type="number" min="1" max="60" value="10"></div>
+    <div id="customSpeeds" class="grid hidden" style="grid-column:1/-1">
+      <div><label for="englishWpm">English required speed (WPM)</label><input id="englishWpm" type="number" min="1" max="100" value="20"></div>
+      <div><label for="banglaWpm">Bangla required speed (WPM)</label><input id="banglaWpm" type="number" min="1" max="100" value="20"></div>
+    </div>
+    <div><label for="order">Test order</label><select id="order"><option value="en,bn">English first, then Bangla</option><option value="bn,en">Bangla first, then English</option></select></div>
+    <div><label for="banglaMethod">Bangla input method</label><select id="banglaMethod"><option>Bijoy Unicode (preferred)</option><option>Avro</option></select></div>
+  </div>
+  <div class="note">For Bangla, use your installed Bijoy Unicode or Avro input software. This practice page accepts the Unicode Bangla text produced by your keyboard/input method; it does not install or emulate those keyboard layouts.</div>
+  <div class="actions"><button id="continueBtn">Continue to passages</button></div>
+</section>
+
+<section id="passageSetup" class="panel hidden">
+  <h2>Passage selection</h2>
+  <p class="sub">Choose a sample passage or paste your own. You can practise with the passage visible on screen or use the optional printed-passage simulation.</p>
+  <div class="note" lang="bn">দয়া করে যে কোনো পেপার থেকে বাংলা এবং ইংরেজি আর্টিকেল কপি করে use my own text অপশনটি সিলেক্ট করুন</div>
+  <div class="tabs"><button class="tab active" data-lang="en">English passage</button><button class="tab" data-lang="bn">বাংলা passage</button></div>
+  <div class="mode-row">
+    <label><input type="radio" name="practiceMode" value="screen" checked> Show passage on screen while typing</label>
+    <label><input type="radio" name="practiceMode" value="paper"> Printed passage mode (hide passage while typing)</label>
+  </div>
+  <div id="passageEditor">
+    <label for="passageSource">Passage source</label>
+    <select id="passageSource">
+      <option value="sample">Use built-in practice passage</option>
+      <option value="custom">Use my own selected text</option>
+    </select>
+    <label for="passageText" style="margin-top:10px">Passage text</label>
+    <textarea id="passageText" rows="8" placeholder="Paste or type your own passage here..."></textarea>
+    <div class="sub" id="passageHelp">You can edit this sample or switch to your own text.</div>
+  </div>
+  <div class="actions">
+    <button class="secondary" id="printPassageBtn">Open printable passage</button>
+    <button id="savePassageBtn">Save this passage</button>
+    <button class="secondary" id="startBtn">Start examination</button>
+  </div>
+  <div class="note">The on-screen mode is the practical default for home practice. Printed-passage mode remains available for candidates who have a printer.</div>
+</section>
+
+<section id="exam" class="panel hidden">
+  <div class="exam-head">
+    <div><div class="sub" id="stageLabel">English typing test</div><h2 id="examTitle">English Typing</h2></div>
+    <div><div class="sub">Time remaining</div><div class="timer" id="timer">10:00</div></div>
+  </div>
+  <div class="progress"><div id="timeProgress"></div></div>
+  <div class="note" id="examInstructions">You may edit anywhere before time expires.</div>
+  <div id="sourceOnScreen" class="source-box"><h3>Passage to type</h3><div id="sourceText"></div></div>
+  <label for="typingArea">Typing area</label>
+  <textarea id="typingArea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Start typing here when ready..."></textarea>
+  <div class="sub" style="margin-top:7px">Gross characters without spaces: <strong id="liveCount">0</strong> · Words: <strong id="liveWords">0</strong></div>
+  <div class="actions"><button id="finishBtn" class="danger">Finish this test now</button></div>
+</section>
+
+<section id="results" class="panel hidden">
+  <h2>Examination result</h2>
+  <div id="candidateSummary" class="sub"></div>
+  <div id="resultContent"></div>
+  <div class="actions"><button id="nextBtn">Continue to next language</button><button class="secondary" id="restartBtn">Start a new practice session</button></div>
+  <div class="note">This is a practice estimate. Microsoft Word's exact character counting and the examiners' actual AI evaluation may differ. Verify sample results against Word before relying on them.</div>
+</section>
+<footer>Local practice prototype · Your passages and results stay in this browser session.</footer>
+</main>
+<script>
+const samples = {
+ en: "Bangladesh has made significant progress in several areas of social and economic development. Investment in education, public health, transport and communication has contributed to improving the quality of life. However, challenges such as unemployment, climate change, urban congestion and income inequality require continued attention. Public institutions can play an important role by ensuring transparency, improving service delivery and using public resources efficiently. Citizens also have responsibilities. They should obey the law, pay taxes and take part in activities that support their communities. Sustainable development requires cooperation among government agencies, private organisations and ordinary people.",
+ bn: "বাংলাদেশ সামাজিক ও অর্থনৈতিক উন্নয়নের বিভিন্ন ক্ষেত্রে উল্লেখযোগ্য অগ্রগতি অর্জন করেছে। শিক্ষা, জনস্বাস্থ্য, যোগাযোগব্যবস্থা এবং অবকাঠামো খাতে বিনিয়োগ মানুষের জীবনযাত্রার মান উন্নয়নে ভূমিকা রেখেছে। তবে বেকারত্ব, জলবায়ু পরিবর্তন, নগরায়ণ এবং আয়বৈষম্যের মতো চ্যালেঞ্জ মোকাবিলায় আরও কার্যকর উদ্যোগ প্রয়োজন। সরকারি প্রতিষ্ঠানগুলোকে স্বচ্ছতা নিশ্চিত করতে হবে এবং জনগণের কাছে দ্রুত ও মানসম্মত সেবা পৌঁছে দিতে হবে। একই সঙ্গে নাগরিকদেরও আইন মেনে চলা, কর প্রদান এবং সামাজিক দায়িত্ব পালনে সচেতন হতে হবে। টেকসই উন্নয়ন নিশ্চিত করতে সরকার, বেসরকারি প্রতিষ্ঠান এবং সাধারণ মানুষের সম্মিলিত প্রচেষ্টা প্রয়োজন।"
+};
+let currentLang="en", passages={en:samples.en,bn:samples.bn}, order=["en","bn"], orderIndex=0;
+let passageModes={en:"sample",bn:"sample"}, customPassages={en:"",bn:""};
+let settings={}, results=[], timerId=null, startedAt=0, remaining=600, active=false;
+const $=id=>document.getElementById(id);
+function presetSpeeds(){
+  const p=$("postPreset").value;
+  if(p==="grade16")return {en:20,bn:20};
+  if(p==="higher")return {en:30,bn:25};
+  return {en:Number($("englishWpm").value),bn:Number($("banglaWpm").value)};
+}
+$("postPreset").addEventListener("change",()=>{
+  $("customSpeeds").classList.toggle("hidden",$("postPreset").value!=="custom");
+});
+function show(id){["setup","passageSetup","exam","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function countCharsNoSpaces(s){
+  // Grapheme segmentation is a practical approximation; compare with Word for exact local behaviour.
+  const compact=s.replace(/\s/g,"");
+  if(typeof Intl!=="undefined" && Intl.Segmenter){
+    return [...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(compact)].length;
+  }
+  return Array.from(compact).length;
+}
+function wordTokens(s){
+  return s.normalize("NFC").trim().split(/\s+/u).filter(Boolean);
+}
+function updateLive(){
+  const v=$("typingArea").value;
+  $("liveCount").textContent=countCharsNoSpaces(v);
+  const typedWords=wordTokens(v).length;
+  $("liveWords").textContent=typedWords;
+  // Automatically follow the passage as typing progresses when it overflows.
+  const sourceBox=$("sourceOnScreen");
+  if(active && settings.mode!=="paper" && !sourceBox.classList.contains("hidden")){
+    const totalWords=Math.max(1,wordTokens(passages[currentLang]).length);
+    const maxScroll=Math.max(0,sourceBox.scrollHeight-sourceBox.clientHeight);
+    sourceBox.scrollTop=maxScroll*Math.min(1,typedWords/totalWords);
+  }
+}
+function currentPassage(){return passages[currentLang]}
+function saveCurrentPassageEditor(){
+  if($("passageSetup").classList.contains("hidden"))return;
+  const value=$("passageText").value;
+  if(passageModes[currentLang]==="custom")customPassages[currentLang]=value;
+  passages[currentLang]=value;
+}
+function loadPassageEditor(){
+  $("passageSource").value=passageModes[currentLang];
+  $("passageText").value=passageModes[currentLang]==="sample"?samples[currentLang]:customPassages[currentLang];
+  $("passageHelp").textContent=passageModes[currentLang]==="sample"
+    ?"Built-in passage selected. You may edit it, or choose your own text."
+    :"Paste or type the passage you want to practise. This text will be used as the answer key.";
+}
+function switchLang(lang){
+  saveCurrentPassageEditor();
+  currentLang=lang;
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  loadPassageEditor();
+}
+$("passageSource").addEventListener("change",()=>{
+  saveCurrentPassageEditor();
+  passageModes[currentLang]=$("passageSource").value;
+  loadPassageEditor();
+});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchLang(b.dataset.lang)));
+$("continueBtn").onclick=()=>{
+  const duration=Number($("duration").value), speeds=presetSpeeds();
+  if(!duration||duration<1||!speeds.en||speeds.en<1||!speeds.bn||speeds.bn<1){alert("Enter a valid duration and speed for both languages.");return;}
+  settings={duration,speeds,nameEn:$("nameEn").value,nameBn:$("nameBn").value,postEn:$("postEn").value,method:$("banglaMethod").value,mode:document.querySelector('input[name="practiceMode"]:checked').value};
+  order=$("order").value.split(",");
+  show("passageSetup");currentLang="en";loadPassageEditor();switchLang("en");
+};
+$("savePassageBtn").onclick=()=>{saveCurrentPassageEditor();alert("Passage saved for this session.");};
+$("printPassageBtn").onclick=()=>{
+  saveCurrentPassageEditor();
+  const w=window.open("","_blank");
+  if(!w){alert("Allow pop-ups to open the printable passage.");return;}
+  const lang=currentLang==="bn"?"বাংলা":"English";
+  w.document.write(`<!doctype html><html lang="${currentLang}"><head><meta charset="utf-8"><title>${lang} practice passage</title><style>body{font:18px/1.8 Arial,'Noto Sans Bengali',sans-serif;max-width:850px;margin:45px auto;padding:0 24px}h2{font-size:20px}p{white-space:pre-wrap}@media print{body{margin:20mm}}</style></head><body><h2>${lang} typing passage</h2><p>${escapeHtml(passages[currentLang])}</p><script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("startBtn").onclick=()=>{
+  saveCurrentPassageEditor();
+  if(!passages[currentLang].trim()){alert("Add a source passage first.");return;}
+  // Both passages must be prepared before the examination begins.
+  const other=currentLang==="en"?"bn":"en";
+  if(!passages[other]||!passages[other].trim()){alert("Please prepare the other language passage too.");return;}
+  orderIndex=0;results=[];beginTest(order[orderIndex]);
+};
+function beginTest(lang){
+  currentLang=lang;remaining=settings.duration*60;active=true;
+  $("stageLabel").textContent=`Test ${orderIndex+1} of 2`;
+  $("examTitle").textContent=lang==="en"?"English Typing Test":"বাংলা টাইপিং পরীক্ষা";
+  $("timer").textContent=formatTime(remaining);$("timer").classList.remove("low");
+  $("timeProgress").style.width="0%";$("typingArea").value="";updateLive();
+  $("typingArea").placeholder=lang==="bn"?"এখানে টাইপ শুরু করুন...":"Start typing here...";
+  $("sourceText").textContent=passages[lang];
+  $("sourceOnScreen").classList.toggle("hidden",settings.mode==="paper");
+  $("examInstructions").textContent=settings.mode==="paper"
+    ?"Type from your printed passage. The source text is hidden during this test."
+    :"Type while referring to the passage shown above. You may edit anywhere before time expires.";
+  show("exam");$("typingArea").focus();startedAt=Date.now();
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    remaining--;
+    $("timer").textContent=formatTime(Math.max(0,remaining));
+    $("timer").classList.toggle("low",remaining<=60);
+    $("timeProgress").style.width=((settings.duration*60-remaining)/(settings.duration*60)*100)+"%";
+    if(remaining<=0)finishTest();
+  },1000);
+}
+function formatTime(sec){return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`;}
+$("typingArea").addEventListener("input",updateLive);
+$("finishBtn").onclick=()=>{if(confirm("Finish this language test now?"))finishTest();};
+function evaluate(source,typed){
+  const src=wordTokens(source), got=wordTokens(typed);
+  let acceptedWords=0, rejectedWords=0, sequenceBroken=false;
+  const acceptedTokens=[], rejectedTokens=[];
+  for(let i=0;i<got.length;i++){
+    if(sequenceBroken){rejectedWords++;rejectedTokens.push({typed:got[i],expected:"—"});continue;}
+    if(i>=src.length){sequenceBroken=true;rejectedWords++;rejectedTokens.push({typed:got[i],expected:"—"});continue;}
+    if(got[i]===src[i]){
+      acceptedWords++;acceptedTokens.push(got[i]);continue;
+    }
+    // A same-position misspelling is rejected alone if the next token
+    // returns to the expected sequence. A one-word omission is detected
+    // when the typed token equals the next source token; an insertion is
+    // detected when the next typed token equals the current source token.
+    const looksLikeOmission = i+1<src.length && got[i]===src[i+1];
+    const looksLikeInsertion = i+1<got.length && got[i+1]===src[i];
+    rejectedWords++;
+    rejectedTokens.push({typed:got[i],expected:src[i]});
+    if(looksLikeOmission || looksLikeInsertion){
+      sequenceBroken=true;
+    }
+    // Otherwise treat this as an isolated misspelled/replaced word and
+    // continue checking the next same-position word.
+  }
+  let acceptedChars=0;
+  acceptedTokens.forEach(w=>acceptedChars+=countCharsNoSpaces(w));
+  const gross=countCharsNoSpaces(typed);
+  const rejected=Math.max(0,gross-acceptedChars);
+  const accuracy=gross?acceptedChars/gross*100:0;
+  return {gross,accepted:acceptedChars,rejected,accuracy,acceptedWords,rejectedWords,rejectedTokens,typedWords:got.length};
+}
+function finishTest(){
+  if(!active)return;active=false;clearInterval(timerId);
+  const typed=$("typingArea").value;
+  const evalResult=evaluate(passages[currentLang],typed);
+  const requiredWpm=settings.speeds[currentLang];
+  const targetChars=requiredWpm*5*settings.duration;
+  const wpm=evalResult.accepted/(5*settings.duration);
+  const accuracyPass=evalResult.accuracy>=95;
+  const speedPass=evalResult.accepted>targetChars;
+  const pass=accuracyPass&&speedPass;
+  results.push({lang:currentLang,...evalResult,wpm,targetChars,pass,accuracyPass,speedPass});
+  renderResult(results[results.length-1]);
+}
+function renderResult(r){
+  const lang=r.lang==="en"?"English":"বাংলা";
+  $("candidateSummary").textContent=`${settings.nameEn||settings.nameBn||"Candidate"} · ${settings.postEn||"Practice"} · ${lang} · Required: ${settings.speeds[r.lang]} WPM`;
+  $("resultContent").innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><small>Gross characters (no spaces)</small><strong>${r.gross}</strong></div>
+    <div class="kpi"><small>Accepted characters (estimated)</small><strong>${r.accepted}</strong></div>
+    <div class="kpi"><small>Accuracy</small><strong>${r.accuracy.toFixed(2)}%</strong></div>
+    <div class="kpi"><small>Accepted speed</small><strong>${Math.round(r.wpm)} WPM</strong></div>
+  </div>
+  <table><tr><th>Measurement</th><th>Result</th></tr>
+  <tr><td>Rejected characters (estimated)</td><td>${r.rejected}</td></tr>
+  <tr><td>Required character threshold</td><td>${r.targetChars} characters</td></tr>
+  <tr><td>Accuracy requirement (at least 95%)</td><td>${r.accuracyPass?"Met":"Not met"}</td></tr>
+  <tr><td>Speed requirement (strictly more than threshold)</td><td>${r.speedPass?"Met":"Not met"}</td></tr></table>
+  <h3 style="margin-top:18px">Rejected / misspelt words</h3>
+  ${r.rejectedTokens.length ? `<table><tr><th>Typed word</th><th>Expected word</th></tr>${r.rejectedTokens.map(x=>`<tr><td>${escapeHtml(x.typed)}</td><td>${escapeHtml(x.expected)}</td></tr>`).join("")}</table>` : `<p class="sub">No rejected or misspelt words detected.</p>`}
+  <p class="${r.pass?"result-pass":"result-fail"}">${r.pass?"অভিন্দন! আপনি পাশ করেছেন!":"দুঃখিত! আপনি পাশ করতে পারেননি। আবার চেষ্টা করুন"}</p>
+  <p class="sub">Important: The prototype detects a clear one-word omission or insertion by checking adjacent words. More complex shifts, punctuation differences and the exact examiner tool's behaviour still need validation.</p>`;
+  $("nextBtn").classList.toggle("hidden",orderIndex>=1);
+  show("results");
+}
+$("nextBtn").onclick=()=>{
+  orderIndex++;
+  if(orderIndex<2){beginTest(order[orderIndex]);}
+};
+$("restartBtn").onclick=()=>{clearInterval(timerId);active=false;show("setup");};
+</script>
+</body>
+</html>
